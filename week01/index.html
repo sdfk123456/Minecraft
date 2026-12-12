@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>我的建筑作品集 · Minecraft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Crect width=&#39;16&#39; height=&#39;16&#39; fill=&#39;%231a2b1e&#39;/%3E%3Crect width=&#39;16&#39; height=&#39;6&#39; fill=&#39;%2368c24a&#39;/%3E%3Crect y=&#39;6&#39; width=&#39;16&#39; height=&#39;10&#39; fill=&#39;%23604a2e&#39;/%3E%3C/svg%3E"/>
+<style>
+:root{
+  /* 草方块夜色：深绿黑底 + 荧光草绿点缀 */
+  --p-accent: oklch(0.75 0.19 145);
+  --p-accent-dim: oklch(0.55 0.13 145);
+  --surface: oklch(0.19 0.02 160);
+  --surface-2: oklch(0.23 0.025 160);
+  --surface-3: oklch(0.27 0.03 160);
+  --line: oklch(0.32 0.03 160);
+  --text: oklch(0.93 0.01 150);
+  --text-2: oklch(0.72 0.02 155);
+  --accent: var(--p-accent);
+  --radius: 4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",ui-sans-serif,system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 500px at 80% -10%, oklch(0.3 0.05 160 / 0.55), transparent 70%),
+    var(--surface);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ===== 顶部 ===== */
+header.site{
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:10;
+  background:oklch(0.19 0.02 160 / 0.88);
+  backdrop-filter:blur(8px);
+}
+header.site .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:60px;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+/* 像素草方块图标 */
+.brand::before{
+  content:"";width:20px;height:20px;flex:none;
+  background:
+    linear-gradient(var(--p-accent) 0 35%, oklch(0.4 0.09 100) 35% 100%);
+  box-shadow:
+    inset 0 -3px 0 oklch(0.32 0.07 100),
+    inset 0 3px 0 oklch(0.82 0.2 145),
+    0 0 0 2px oklch(0.14 0.02 160);
+}
+nav.top{display:flex;gap:4px;flex-wrap:wrap}
+nav.top a{
+  color:var(--text-2);font-size:14px;padding:8px 12px;border-radius:var(--radius);
+  transition:color .18s ease-out,background-color .18s ease-out;
+}
+nav.top a:hover{color:var(--text);background:var(--surface-2)}
+
+/* ===== Hero ===== */
+.hero{padding:88px 0 56px}
+.hero .kicker{
+  color:var(--accent);font-size:14px;letter-spacing:.28em;font-weight:600;
+}
+.hero h1{
+  font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1.15;
+  margin:14px 0 18px;letter-spacing:.01em;
+}
+.hero p{max-width:62ch;color:var(--text-2);font-size:17px}
+.hero .meta{
+  margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;
+  color:var(--text-2);font-size:14px;
+}
+.hero .meta b{color:var(--text);font-weight:600}
+
+/* ===== 作品列表 ===== */
+.works{padding:8px 0 72px;display:grid;gap:64px}
+.work{display:grid;gap:20px;scroll-margin-top:84px}
+.work .head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.work .no{
+  font-size:14px;font-weight:700;color:var(--accent);
+  border:1px solid var(--p-accent-dim);padding:2px 10px;border-radius:999px;
+  font-variant-numeric:tabular-nums;
+}
+.work h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+/* 像素边框截图框 */
+.shot{
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  padding:8px;border-radius:var(--radius);
+  box-shadow:0 24px 60px -32px oklch(0.05 0.02 160 / 0.9);
+  transition:transform .25s ease-out,border-color .25s ease-out;
+}
+.shot:hover{transform:translateY(-3px);border-color:var(--p-accent-dim)}
+.shot img{
+  width:100%;height:auto;border-radius:2px;
+  aspect-ratio:16/9;object-fit:cover;
+}
+.work .intro{
+  color:var(--text-2);max-width:70ch;
+  border-left:2px solid var(--p-accent-dim);padding-left:14px;
+}
+
+/* ===== 页脚 ===== */
+footer.site{
+  border-top:1px solid var(--line);padding:32px 0 48px;
+  color:var(--text-2);font-size:14px;
+}
+footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a.top-link{white-space:nowrap}
+a.top-link:hover{text-decoration:underline}
+
+/* 入场动效：可见为默认，支持时滚动淡入 */
+@supports (animation-timeline: view()){
+  .work{animation:rise .6s ease-out both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (max-width:640px){
+  .hero{padding:56px 0 40px}
+  nav.top a{padding:8px 10px}
+}
+</style>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="false"></script></head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap">
+    <span class="brand">我的建筑作品集</span>
+    <nav class="top" aria-label="作品导航">
+      <a href="#w1">蛙明灯农场</a>
+      <a href="#w2">高速熔炉组</a>
+      <a href="#w3">刷铁机</a>
+      <a href="#w4">甘蔗机</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker">MINECRAFT · SURVIVAL BUILDS</p>
+    <h1>我在《我的世界》里<br/>造过的那些大家伙</h1>
+    <p>这是我在生存存档里一点点搭出来的建筑与装置合集。每一张截图都来自同一个存档——从刷怪农场到高塔，大多为了&#34;挂机更方便&#34;，顺手也追求了一下好看。</p>
+    <div class="meta">
+      <span>作品数 <b>4</b></span>
+      <span>模式 <b>生存</b></span>
+      <span>状态 <b>持续扩建中</b></span>
+    </div>
+  </section>
+
+  <section class="works wrap">
+
+    <article class="work" id="w1">
+      <div class="head">
+        <span class="no">01</span>
+        <h2>蛙明灯农场</h2>
+      </div>
+      <figure class="shot">
+        <img src="./images/build-1.jpg" alt="蛙明灯农场：暮色下的三层平台装置，平台上站着几只岩浆怪" width="1600" height="900" loading="eager"/>
+      </figure>
+      <p class="intro">用铁傀儡吸引岩浆怪掉进最下层的细雪里冻死，大岩浆怪分裂成小的之后被下面的青蛙一口吞掉，就能收获蛙明灯。</p>
+    </article>
+
+    <article class="work" id="w2">
+      <div class="head">
+        <span class="no">02</span>
+        <h2>高速熔炉组</h2>
+      </div>
+      <figure class="shot">
+        <img src="./images/build-2.jpg" alt="高速熔炉组：长条形多层建筑，正面是一排排整齐的熔炉" width="1600" height="900" loading="lazy"/>
+      </figure>
+      <p class="intro">一整排熔炉同时开工，一次可以烧很多矿石，烧炼效率比单个熔炉高出好几倍。</p>
+    </article>
+
+    <article class="work" id="w3">
+      <div class="head">
+        <span class="no">03</span>
+        <h2>刷铁机</h2>
+      </div>
+      <figure class="shot">
+        <img src="./images/build-3.jpg" alt="刷铁机：高塔顶部的大平台，空中悬着几组装有村民和僵尸的装置" width="1600" height="900" loading="lazy"/>
+      </figure>
+      <p class="intro">村民被僵尸吓到就会召唤铁傀儡，铁傀儡生成后掉进岩浆被处死，铁锭源源不断地进收集装置。</p>
+    </article>
+
+    <article class="work" id="w4">
+      <div class="head">
+        <span class="no">04</span>
+        <h2>甘蔗机</h2>
+      </div>
+      <figure class="shot">
+        <img src="./images/build-4.jpg" alt="甘蔗机：横跨水面的巨型多层建筑，日落下一层层玻璃结构清晰可见" width="1600" height="900" loading="lazy"/>
+      </figure>
+      <p class="intro">甘蔗长到三格高时，探测器会推动活塞把它打掉，沙子下面的漏斗矿车负责把甘蔗全部收走。</p>
+    </article>
+
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>用《我的世界》建造 · 截图来自我的生存存档</span>
+    <a class="top-link" href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+
+
+</body></html>
